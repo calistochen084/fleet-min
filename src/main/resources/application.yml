@@ -1,0 +1,17 @@
+server:
+  port: 8080
+
+spring:
+  datasource:
+    url: jdbc:mysql://127.0.0.1:3306/fleet?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai
+    username: test           # 改成你的账号
+    password: Strong!Pass_234
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 2
+
+app:
+  ingest:
+    port: 9000
+    token: team-demo
+    min-interval-ms: 100     # 同一车辆最小上报间隔

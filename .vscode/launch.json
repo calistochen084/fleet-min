@@ -1,0 +1,20 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "type": "java",
+      "name": "Spring Boot: demo.App",
+      "request": "launch",
+      "mainClass": "demo.App",
+      "projectName": "fleet-min",
+      "args": ["--app.ingest.min-interval-ms=1"],
+      "env": {
+        "DB_URL": "jdbc:mysql://127.0.0.1:3306/fleet?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai",
+        "DB_USER": "c",
+        "DB_PASS": "1",
+        "NO_PROXY": "127.0.0.1,localhost",
+        "no_proxy": "127.0.0.1,localhost"
+      }
+    }
+  ]
+}

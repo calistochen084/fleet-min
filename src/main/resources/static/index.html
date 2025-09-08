@@ -1,0 +1,16 @@
+<!doctype html><meta charset="utf-8"><title>Fleet-Min</title>
+<script src="https://api.map.baidu.com/api?v=3.0&ak=YOUR_AK"></script>
+<style>html,body,#map{height:100%;margin:0} #panel{position:absolute;z-index:9;left:10px;top:10px;background:#fff;padding:8px;border-radius:8px}</style>
+<div id="map"></div><div id="panel">实时车辆：<span id="cnt">0</span></div>
+<script>
+const map = new BMapGL.Map("map"); map.centerAndZoom(new BMapGL.Point(116.404,39.915), 12); map.enableScrollWheelZoom(true);
+const markers=new Map();
+function up(v){
+  const key=v.vehicleId||'UNK', pt = new BMapGL.Point(v.lng,v.lat);
+  let mk = markers.get(key);
+  if(!mk){ mk=new BMapGL.Marker(pt); map.addOverlay(mk); markers.set(key,mk); document.getElementById('cnt').textContent=markers.size; }
+  mk.setPosition(pt);
+}
+const ws = new WebSocket("ws://"+location.host+"/ws/positions");
+ws.onmessage = e => { try{ up(JSON.parse(e.data)); }catch(_){ } };
+</script>
